@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Law &amp; Ethics — Chapter 12</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing:border-box; margin:0; padding:0; }
+  :root {
+    --indigo:  #3730A3; --indigo-lt:#E0E7FF; --indigo-dk:#1E1B4B;
+    --blue:    #1D4ED8; --blue-lt:  #DBEAFE; --blue-dk:  #1E3A8A;
+    --teal:    #0E7490; --teal-lt:  #CFFAFE; --teal-dk:  #083344;
+    --green:   #166534; --green-lt: #DCFCE7; --green-dk: #052E16;
+    --amber:   #B45309; --amber-lt: #FEF3C7; --amber-dk: #451A03;
+    --coral:   #C2410C; --coral-lt: #FFEDD5; --coral-dk: #431407;
+    --violet:  #6D28D9; --violet-lt:#EDE9FE; --violet-dk:#2E1065;
+    --rose:    #9D174D; --rose-lt:  #FCE7F3; --rose-dk:  #500724;
+    --slate:   #334155; --slate-lt: #F1F5F9; --slate-dk: #0F172A;
+    --red:     #991B1B; --red-lt:   #FEE2E2; --red-dk:   #450A0A;
+    --gray-50: #F9FAFB; --gray-100: #F3F4F6; --gray-200: #E5E7EB;
+    --gray-400:#9CA3AF; --gray-600: #4B5563; --gray-700: #374151; --black:#111827;
+    --font:'DM Sans',sans-serif; --mono:'DM Mono',monospace;
+    --radius:10px; --radius-sm:6px;
+  }
+  body { font-family:var(--font); background:var(--gray-50); color:var(--black); }
+  .module { max-width:860px; margin:0 auto; padding:2rem 1.5rem 4rem; }
+  .module-header { background:var(--indigo-dk); border-radius:var(--radius); padding:1.75rem 2rem; margin-bottom:1.5rem; display:flex; gap:1.5rem; align-items:flex-start; }
+  .header-icon { width:52px; height:52px; border-radius:var(--radius-sm); background:rgba(255,255,255,0.12); display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .header-icon svg { width:28px; height:28px; stroke:#fff; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .header-text h1 { font-size:20px; font-weight:600; color:#fff; }
+  .header-text p  { font-size:13px; color:#A5B4FC; margin-top:3px; }
+  .progress-wrap { margin-top:14px; display:flex; align-items:center; gap:10px; }
+  .progress-bg   { flex:1; height:5px; background:rgba(255,255,255,0.2); border-radius:3px; overflow:hidden; }
+  .progress-fill { height:100%; background:#818CF8; border-radius:3px; transition:width 0.5s; width:0%; }
+  .progress-label{ font-size:12px; color:#A5B4FC; white-space:nowrap; }
+  .nav-row { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:1.5rem; }
+  .tab { padding:7px 16px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; transition:all 0.15s; }
+  .tab:hover  { border-color:var(--indigo); color:var(--indigo); }
+  .tab.active { background:var(--indigo); border-color:var(--indigo); color:#fff; }
+  .section { display:none; }
+  .section.active { display:block; animation:fadeIn 0.2s ease; }
+  @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  .card { background:#fff; border:1px solid var(--gray-200); border-radius:var(--radius); padding:1.25rem 1.5rem; margin-bottom:1rem; }
+  .card-title { font-size:14px; font-weight:600; margin-bottom:12px; }
+  .two-col   { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+  .three-col { display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; }
+  @media(max-width:620px){ .two-col,.three-col { grid-template-columns:1fr } }
+  .badge { font-size:11px; font-weight:600; padding:2px 8px; border-radius:20px; }
+  .badge-indigo { background:var(--indigo-lt); color:var(--indigo-dk); }
+  .badge-blue   { background:var(--blue-lt);   color:var(--blue-dk); }
+  .badge-teal   { background:var(--teal-lt);   color:var(--teal-dk); }
+  .badge-green  { background:var(--green-lt);  color:var(--green-dk); }
+  .badge-amber  { background:var(--amber-lt);  color:var(--amber-dk); }
+  .badge-violet { background:var(--violet-lt); color:var(--violet-dk); }
+  .badge-red    { background:var(--red-lt);    color:var(--red-dk); }
+  .badge-slate  { background:var(--slate-lt);  color:var(--slate-dk); }
+  .badge-coral  { background:var(--coral-lt);  color:var(--coral-dk); }
+  .badge-rose   { background:var(--rose-lt);   color:var(--rose-dk); }
+  .tip { border-radius:var(--radius-sm); padding:10px 14px; font-size:13px; line-height:1.6; margin-top:10px; }
+  .tip.indigo { background:var(--indigo-lt); color:var(--indigo-dk); border-left:3px solid var(--indigo); }
+  .tip.blue   { background:var(--blue-lt);   color:var(--blue-dk);   border-left:3px solid var(--blue); }
+  .tip.teal   { background:var(--teal-lt);   color:var(--teal-dk);   border-left:3px solid var(--teal); }
+  .tip.green  { background:var(--green-lt);  color:var(--green-dk);  border-left:3px solid var(--green); }
+  .tip.amber  { background:var(--amber-lt);  color:var(--amber-dk);  border-left:3px solid var(--amber); }
+  .tip.violet { background:var(--violet-lt); color:var(--violet-dk); border-left:3px solid var(--violet); }
+  .tip.coral  { background:var(--coral-lt);  color:var(--coral-dk);  border-left:3px solid var(--coral); }
+  .tip.rose   { background:var(--rose-lt);   color:var(--rose-dk);   border-left:3px solid var(--rose); }
+  .tip.red    { background:var(--red-lt);    color:var(--red-dk);    border-left:3px solid var(--red); }
+  .tip.slate  { background:var(--slate-lt);  color:var(--slate-dk);  border-left:3px solid var(--slate); }
+  .vs-item { border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:10px 12px; }
+  .vs-head { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:4px; }
+  .vs-body { font-size:13px; color:var(--gray-600); line-height:1.5; }
+  .pitem { display:flex; gap:10px; align-items:flex-start; padding:9px 0; border-bottom:1px solid var(--gray-200); }
+  .pitem:last-child { border-bottom:none; padding-bottom:0; }
+  .pitem:first-child { padding-top:0; }
+  .pname { font-size:13.5px; font-weight:600; color:var(--black); }
+  .pdef  { font-size:12.5px; color:var(--gray-600); margin-top:2px; line-height:1.4; }
+  /* Sign of death row */
+  .sign-row { display:flex; gap:10px; align-items:flex-start; padding:8px 0; border-bottom:1px solid var(--gray-100); }
+  .sign-row:last-child { border-bottom:none; }
+  .sign-x  { font-size:14px; flex-shrink:0; color:var(--red); font-weight:700; width:20px; }
+  .sign-text { font-size:13px; color:var(--gray-700); line-height:1.4; }
+  /* Grief stages */
+  .grief-card { border-radius:var(--radius-sm); padding:12px 14px; margin-bottom:6px; }
+  .grief-num  { font-size:11px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; opacity:0.75; margin-bottom:3px; }
+  .grief-name { font-size:15px; font-weight:700; margin-bottom:5px; }
+  .grief-body { font-size:12.5px; opacity:0.85; line-height:1.5; }
+  /* Euthanasia grid */
+  .eu-card { border-radius:var(--radius-sm); padding:12px 14px; }
+  .eu-title { font-size:13px; font-weight:700; margin-bottom:5px; }
+  .eu-body  { font-size:12.5px; opacity:0.85; line-height:1.5; }
+  /* Organ list */
+  .organ-pill { display:inline-block; font-size:12px; font-weight:500; padding:4px 12px; border-radius:20px; margin:3px; }
+  /* Directive comparison */
+  .dir-card { border:1px solid var(--gray-200); border-radius:var(--radius-sm); padding:12px 14px; }
+  .dir-title { font-size:13.5px; font-weight:700; color:var(--black); margin-bottom:5px; }
+  .dir-body  { font-size:12.5px; color:var(--gray-600); line-height:1.5; }
+  /* Flashcards */
+  .fc-nav { display:flex; align-items:center; gap:12px; margin-bottom:1rem; }
+  .fc-counter { font-size:13px; color:var(--gray-400); flex:1; text-align:center; }
+  .fc-btn { width:36px; height:36px; border:1px solid var(--gray-200); border-radius:50%; background:#fff; cursor:pointer; display:flex; align-items:center; justify-content:center; color:var(--gray-600); font-size:16px; transition:all 0.15s; }
+  .fc-btn:hover { border-color:var(--indigo); color:var(--indigo); }
+  .flip-wrap { perspective:1000px; height:170px; cursor:pointer; user-select:none; }
+  .flip-inner { width:100%; height:100%; position:relative; transform-style:preserve-3d; transition:transform 0.5s cubic-bezier(.4,0,.2,1); }
+  .flip-inner.flipped { transform:rotateY(180deg); }
+  .flip-front,.flip-back { position:absolute; inset:0; backface-visibility:hidden; border-radius:var(--radius); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:1.5rem; text-align:center; border:1px solid var(--gray-200); }
+  .flip-front { background:#fff; }
+  .flip-back  { background:var(--indigo-lt); border-color:#A5B4FC; transform:rotateY(180deg); }
+  .flip-term { font-size:20px; font-weight:600; color:var(--black); line-height:1.3; }
+  .flip-hint { font-size:11px; color:var(--gray-400); margin-top:6px; text-transform:uppercase; letter-spacing:0.06em; }
+  .flip-def  { font-size:14px; font-weight:600; color:var(--indigo-dk); line-height:1.4; }
+  .flip-ex   { font-size:12px; color:var(--indigo); margin-top:6px; line-height:1.4; }
+  .fc-shuffle { padding:6px 14px; font-size:12px; font-family:var(--font); border:1px solid var(--gray-200); border-radius:100px; background:#fff; color:var(--gray-600); cursor:pointer; margin-left:auto; display:block; margin-bottom:10px; }
+  .fc-shuffle:hover { border-color:var(--indigo); color:var(--indigo); }
+  .quiz-progress { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:1.25rem; }
+  .q-dot { width:10px; height:10px; border-radius:50%; background:var(--gray-200); }
+  .q-dot.pass { background:var(--indigo); }
+  .q-dot.fail { background:#E24B4A; }
+  .quiz-q-text { font-size:16px; font-weight:600; margin-bottom:1rem; line-height:1.5; }
+  .quiz-opts { display:flex; flex-direction:column; gap:8px; margin-bottom:1rem; }
+  .q-opt { padding:11px 16px; border:1px solid var(--gray-200); border-radius:var(--radius-sm); background:#fff; font-size:14px; font-family:var(--font); cursor:pointer; text-align:left; transition:all 0.15s; }
+  .q-opt:hover:not(:disabled) { border-color:var(--indigo); background:var(--indigo-lt); }
+  .q-opt.correct { background:var(--green-lt); border-color:var(--green); color:var(--green-dk); font-weight:500; }
+  .q-opt.wrong   { background:#FCEBEB; border-color:#E24B4A; color:#501313; }
+  .q-fb { font-size:13px; padding:9px 14px; border-radius:var(--radius-sm); margin-bottom:1rem; }
+  .q-fb.correct { background:var(--green-lt); color:var(--green-dk); }
+  .q-fb.wrong   { background:#FCEBEB; color:#501313; }
+  .quiz-next { padding:9px 20px; font-size:13px; font-family:var(--font); font-weight:500; border:1px solid var(--gray-200); border-radius:100px; background:#fff; cursor:pointer; }
+  .score-wrap { text-align:center; padding:2rem 0 1rem; }
+  .score-big { font-size:52px; font-weight:700; line-height:1; }
+  .score-big.great { color:var(--indigo); }
+  .score-big.ok    { color:var(--amber); }
+  .score-big.retry { color:#E24B4A; }
+  .score-msg { font-size:15px; color:var(--gray-600); margin-top:8px; margin-bottom:1.5rem; }
+  .retry-btn { padding:10px 24px; font-size:14px; font-family:var(--font); font-weight:500; border:1px solid var(--indigo); border-radius:100px; background:var(--indigo-lt); color:var(--indigo-dk); cursor:pointer; transition:all 0.15s; }
+  .retry-btn:hover { background:var(--indigo); color:#fff; }
+</style>
+</head>
+<body>
+<div class="module">
+
+  <div class="module-header">
+    <div class="header-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zM12 8v4M12 16h.01"/></svg>
+    </div>
+    <div style="flex:1">
+      <div class="header-text">
+        <h1>Law &amp; Ethics for Health Professions — Chapter 12</h1>
+        <p>Death and Dying &nbsp;·&nbsp; Judson, Harrison &amp; Albright, 10th Ed. &nbsp;·&nbsp; 7 sections &nbsp;·&nbsp; 20 flashcards &nbsp;·&nbsp; 10-question quiz</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-bg"><div class="progress-fill" id="prog-fill"></div></div>
+        <div class="progress-label" id="prog-label">0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-row" role="tablist">
+    <button class="tab active" onclick="showSec('overview',this)">Overview</button>
+    <button class="tab" onclick="showSec('death',this)">Determining death</button>
+    <button class="tab" onclick="showSec('directives',this)">Advance directives</button>
+    <button class="tab" onclick="showSec('endoflife',this)">End-of-life care</button>
+    <button class="tab" onclick="showSec('rightodie',this)">Right-to-die</button>
+    <button class="tab" onclick="showSec('organs',this)">Organ donation</button>
+    <button class="tab" onclick="showSec('grief',this)">Grief stages</button>
+    <button class="tab" onclick="showSec('flashcards',this)">Flashcards</button>
+    <button class="tab" onclick="showSec('quiz',this)">Quiz</button>
+  </div>
+
+  <!-- ════════ OVERVIEW ════════ -->
+  <div class="section active" id="sec-overview">
+    <div class="card">
+      <div class="card-title" style="color:var(--indigo)">Chapter 12 — Learning Outcomes</div>
+      <div class="two-col">
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="vs-item"><div class="vs-head" style="color:var(--indigo)">12.1 — Attitudes toward death &amp; criteria for determining death</div><div class="vs-body">Summarize societal and legal attitudes toward death; explain criteria used to determine death including brain death</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--blue)">12.2 — Legal documents for end-of-life decisions</div><div class="vs-body">Describe the legal documents used in end-of-life decision-making, including advance directives and the PSDA</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--teal)">12.3 — Healthcare services for terminal illness</div><div class="vs-body">Identify palliative care, hospice services, and the healthcare providers who support terminally ill patients</div></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px">
+          <div class="vs-item"><div class="vs-head" style="color:var(--amber)">12.4 — The right-to-die movement</div><div class="vs-body">Describe the right-to-die movement, euthanasia types, physician-assisted suicide, and Death with Dignity laws</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--green)">12.5 — Organ donation in the United States</div><div class="vs-body">Identify major features of organ donation including the NOTA, OPTN, Uniform Anatomical Gift Act, and donatable tissues/organs</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--violet)">12.6 — Stages of grief</div><div class="vs-body">List the five stages of the Kübler-Ross grief model and explain their clinical relevance</div></div>
+        </div>
+      </div>
+      <div class="tip indigo"><strong>Chapter focus:</strong> Death and dying is one of the most ethically complex areas of healthcare law. This chapter covers the legal framework for determining death, patient autonomy in end-of-life decisions, care options, the controversial right-to-die movement, organ donation law, and psychological responses to loss.</div>
+    </div>
+  </div>
+
+  <!-- ════════ DETERMINING DEATH ════════ -->
+  <div class="section" id="sec-death">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--slate)">Uniform Determination of Death Act (UDDA)</div>
+        <div class="tip slate" style="margin-bottom:12px">Proposed by the President's Commission for the Study of Ethical Problems in Medicine and Biomedical Research in <strong>1981</strong>. Each state has adopted its own criteria, generally consistent with the UDDA framework.</div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Generally accepted definition of brain death (two criteria — EITHER qualifies):</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+          <div class="vs-item" style="border-color:var(--red)">
+            <div class="vs-head" style="color:var(--red)">Cardiorespiratory death</div>
+            <div class="vs-body">Circulatory and respiratory functions have <strong>irreversibly ceased</strong>. The traditional standard; heart and breathing have stopped and cannot be restored.</div>
+          </div>
+          <div class="vs-item" style="border-color:var(--violet)">
+            <div class="vs-head" style="color:var(--violet)">Brain death</div>
+            <div class="vs-body">The <strong>entire brain, including the brain stem, has irreversibly ceased to function</strong>. Patient may still have heartbeat maintained by mechanical ventilation. Legal death despite apparent biological activity. Requires confirmation by clinical exam and/or confirmatory tests (EEG, cerebral blood flow study).</div>
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Clinical signs of death (all must be present for brain death determination):</div>
+        <div style="display:flex;flex-direction:column;gap:3px">
+          <div class="sign-row"><div class="sign-x">✗</div><div class="sign-text">Cannot breathe without mechanical assistance (apnea test positive)</div></div>
+          <div class="sign-row"><div class="sign-x">✗</div><div class="sign-text">No coughing or gagging reflex when pharynx is stimulated</div></div>
+          <div class="sign-row"><div class="sign-x">✗</div><div class="sign-text">No pupil response to bright light (pupils fixed and dilated)</div></div>
+          <div class="sign-row"><div class="sign-x">✗</div><div class="sign-text">No blinking reflex when the cornea is touched (corneal reflex absent)</div></div>
+          <div class="sign-row"><div class="sign-x">✗</div><div class="sign-text">No grimace reflex when the head is rotated or ears are flushed with ice water (oculovestibular reflex absent)</div></div>
+          <div class="sign-row"><div class="sign-x">✗</div><div class="sign-text">No response to pain (no motor response to central pain stimulation)</div></div>
+        </div>
+        <div class="tip red">Brain death is a <strong>legal and medical</strong> definition of death. Once declared brain dead, a patient is legally dead regardless of ongoing mechanical ventilation. Two independent physicians must confirm brain death; this is often a prerequisite for organ procurement.</div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--violet)">Brain Injury States — Important Distinctions</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+          <div class="vs-item" style="border-color:var(--violet)">
+            <div class="vs-head" style="color:var(--violet)">Coma</div>
+            <div class="vs-body">A state of <strong>deep stupor from which the patient cannot be roused by external stimuli</strong>. The patient is alive. Brainstem function may be intact. Reversible — patients can recover from coma. Caused by brain injury, metabolic disturbance, toxic exposure, or other conditions.</div>
+          </div>
+          <div class="vs-item" style="border-color:var(--amber)">
+            <div class="vs-head" style="color:var(--amber)">Persistent vegetative state (PVS)</div>
+            <div class="vs-body"><strong>Severe mental impairment with irreversible cessation of higher functions of the brain</strong>, most often caused by damage to the cerebral cortex. Patient may have sleep-wake cycles, open eyes, and spontaneous movements, but has no awareness, cognition, or purposeful response. Brainstem function (breathing, heart rate) is preserved. Legally alive, but with no higher brain function.</div>
+          </div>
+          <div class="vs-item" style="border-color:var(--red)">
+            <div class="vs-head" style="color:var(--red)">Brain death</div>
+            <div class="vs-body">Complete and irreversible cessation of ALL brain function including the brainstem. Patient requires mechanical ventilation; without it, cardiac arrest follows. <strong>Legally dead</strong> under the UDDA. No recovery is possible.</div>
+          </div>
+        </div>
+        <div class="tip amber"><strong>Landmark case — Karen Ann Quinlan (1976):</strong> A 21-year-old in a persistent vegetative state; her parents petitioned to remove the ventilator. The New Jersey Supreme Court ruled in favor of the parents, establishing the right to refuse life-sustaining treatment. This case launched the modern right-to-die movement and led to the development of advance directives.</div>
+        <div class="card" style="margin-top:12px;border-color:var(--slate)">
+          <div class="card-title" style="color:var(--slate)">Autopsy</div>
+          <div style="font-size:13px;color:var(--gray-600);line-height:1.9">
+            A <strong>postmortem (after death) examination</strong> that determines cause of death and/or obtains physiological evidence when necessary.<br><br>
+            ✦ <strong>In-hospital autopsies</strong> may confirm or correct clinical diagnoses; improve quality of care and medical education<br>
+            ✦ <strong>Mandatory autopsies</strong> must be performed in cases where death is suspicious, unexpected, due to homicide, or where the cause of death is unknown<br>
+            ✦ Performed by a <strong>medical examiner or coroner</strong> in mandatory cases; may require family consent for non-mandatory hospital autopsies
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ ADVANCE DIRECTIVES ════════ -->
+  <div class="section" id="sec-directives">
+    <div class="card">
+      <div class="card-title" style="color:var(--blue)">Patient Self-Determination Act (PSDA) — 1990</div>
+      <div class="tip blue" style="margin-bottom:12px">The PSDA was enacted in <strong>1990</strong> and requires healthcare <strong>providers</strong> to ask patients if they have advance directives and to inform patients of their rights to create them.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px">
+        <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Providers must ask &amp; document</div><div class="vs-body">Healthcare providers must ask patients if they have advance directives and <strong>document in the medical record</strong> whether the patient has executed one</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--teal)">No discrimination</div><div class="vs-body">Providers may <strong>NOT discriminate</strong> against a patient based on whether or not they have executed an advance directive; care must be provided regardless</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--green)">Comply with state law</div><div class="vs-body">Providers must comply with applicable <strong>state laws</strong> respecting advance directives; requirements vary by state</div></div>
+        <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Staff &amp; community education</div><div class="vs-body">Providers must have a policy for <strong>educating staff and the community</strong> regarding advance directives; hospitals must provide written information to patients on admission</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--teal)">Types of Advance Directives</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <div class="dir-card" style="border-color:var(--teal)">
+          <div class="dir-title" style="color:var(--teal)">📄 Living will</div>
+          <div class="dir-body">An advance directive that <strong>specifies an individual's end-of-life wishes</strong> — the type of medical treatment the person wants or does not want if they become unable to communicate. May address CPR, mechanical ventilation, tube feeding, dialysis, pain management, and organ donation. Becomes effective only when the patient loses decision-making capacity AND has a terminal condition or is in a persistent vegetative state (criteria vary by state).</div>
+        </div>
+        <div class="dir-card" style="border-color:var(--blue)">
+          <div class="dir-title" style="color:var(--blue)">⚖️ Durable power of attorney (DPOA)</div>
+          <div class="dir-body">An advance directive that <strong>confers upon a designee the authority to make a variety of legal decisions</strong> on behalf of the grantor, usually including health care decisions. The "durable" designation means it remains valid even if the grantor becomes incapacitated — unlike a standard POA which becomes void upon incapacitation. Designee is called the agent or attorney-in-fact.</div>
+        </div>
+        <div class="dir-card" style="border-color:var(--violet)">
+          <div class="dir-title" style="color:var(--violet)">🏥 Health care power of attorney (HCPOA)</div>
+          <div class="dir-body">A legal document that <strong>specifically identifies a person to take responsibility for a patient's health care decisions</strong> when the patient is not able to do so. More specific than a general DPOA — limited to healthcare decisions only. The designated person (healthcare proxy or healthcare agent) makes decisions in accordance with the patient's known wishes. Also called a healthcare proxy in some states.</div>
+        </div>
+        <div class="dir-card" style="border-color:var(--red)">
+          <div class="dir-title" style="color:var(--red)">🚫 Do-Not-Resuscitate (DNR) order</div>
+          <div class="dir-body">An order written at the request of patients or their authorized representatives that <strong>cardiopulmonary resuscitation (CPR) not be used to sustain life in a medical crisis</strong>. Must be written and signed by a physician; must be in the chart before surgery or during hospitalization. Different from an advance directive — a DNR is a physician's order. DNR status must be addressed pre-operatively; standard practice may suspend DNR in the OR unless specifically addressed.</div>
+        </div>
+      </div>
+      <div class="tip indigo"><strong>Key distinction:</strong> A <em>living will</em> describes what the patient wants done (or not done). A <em>healthcare power of attorney / proxy</em> names who will make decisions. A <em>DNR</em> is a physician order based on those wishes. All three may coexist and work together.</div>
+    </div>
+  </div>
+
+  <!-- ════════ END-OF-LIFE CARE ════════ -->
+  <div class="section" id="sec-endoflife">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--green)">Palliative vs. Curative Care</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+          <div class="vs-item" style="border-color:var(--green)">
+            <div class="vs-head" style="color:var(--green)">Palliative care (comfort care)</div>
+            <div class="vs-body">Treatment of a patient's <strong>symptoms to make dying more comfortable</strong>; also called comfort care. Does NOT seek to cure the underlying disease. Goals: relieve pain and suffering, maintain quality of life, support emotional and spiritual needs, assist family. Can be provided alongside curative treatment or as the primary approach when cure is no longer pursued. Focuses on the whole person — physical, emotional, social, and spiritual dimensions.</div>
+          </div>
+          <div class="vs-item" style="border-color:var(--blue)">
+            <div class="vs-head" style="color:var(--blue)">Curative care</div>
+            <div class="vs-body">Treatment <strong>directed toward curing a patient's disease</strong>. The primary goal is recovery and elimination of the disease. May involve aggressive interventions (surgery, chemotherapy, radiation). When curative care is no longer effective or desired, palliative care becomes the focus.</div>
+          </div>
+        </div>
+        <div class="tip green"><strong>The shift from curative to palliative:</strong> This transition is one of the most significant and difficult conversations in medicine. Patients and families must understand that choosing palliative/hospice care is not "giving up" — it is a deliberate choice to focus on quality of life and comfort rather than aggressive curative treatment.</div>
+        <div style="margin-top:12px">
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Palliative care certifications available:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px">
+            <span class="badge badge-teal" style="font-size:12px;padding:4px 12px">Medical board sub-specialty in palliative care</span>
+            <span class="badge badge-blue" style="font-size:12px;padding:4px 12px">ARNP certification in palliative care</span>
+            <span class="badge badge-violet" style="font-size:12px;padding:4px 12px">Social work certification in palliative care</span>
+          </div>
+          <div class="tip teal" style="margin-top:10px"><strong>Education requirements:</strong> Medical schools now require end-of-life care training. Nursing schools require palliative care competencies. Medicare reimburses physicians for having advance directive conversations with patients.</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">Hospice Care</div>
+        <div class="tip teal" style="margin-bottom:12px">Hospice provides <strong>services for patients with terminal illness and their families</strong>, focusing on comfort and quality of life rather than curative treatment. Typically available to patients with a prognosis of 6 months or less to live.</div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Settings where hospice services are provided:</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px">
+          <span class="badge badge-teal" style="font-size:12px;padding:4px 12px">Patient's own home</span>
+          <span class="badge badge-blue" style="font-size:12px;padding:4px 12px">Nursing home or long-term care facility</span>
+          <span class="badge badge-green" style="font-size:12px;padding:4px 12px">Hospital inpatient setting</span>
+          <span class="badge badge-violet" style="font-size:12px;padding:4px 12px">Dedicated freestanding hospice facility</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Multidisciplinary hospice team:</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
+          <div class="vs-item"><div class="vs-head" style="color:var(--navy, #0F2040)">Physicians</div><div class="vs-body">Medical oversight; pain and symptom management; advance directive consultation</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--teal)">Nurses &amp; home health aides</div><div class="vs-body">Direct patient care; medication management; wound care; ADL assistance; family education</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Social workers</div><div class="vs-body">Emotional support; community resource referrals; financial guidance; advance care planning facilitation</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--amber)">Physical therapists</div><div class="vs-body">Maintain function and mobility; comfort-focused rehabilitation; fall prevention; positioning guidance</div></div>
+          <div class="vs-item" style="grid-column:span 2"><div class="vs-head" style="color:var(--green)">Chaplains, counselors, volunteers</div><div class="vs-body">Spiritual care; bereavement support for families; companionship; practical assistance; life review facilitation</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ RIGHT-TO-DIE ════════ -->
+  <div class="section" id="sec-rightodie">
+    <div class="card">
+      <div class="card-title" style="color:var(--amber)">The Right-to-Die Movement</div>
+      <div class="tip amber" style="margin-bottom:12px">The right-to-die movement addresses whether individuals have the legal and moral right to end their own lives or refuse life-sustaining treatment. The movement <strong>first became a major legal issue with the Karen Ann Quinlan case in 1976</strong>.</div>
+      <div class="two-col">
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Legal landmarks:</div>
+          <div style="display:flex;flex-direction:column;gap:5px;margin-bottom:12px">
+            <div class="vs-item"><div class="vs-head" style="color:var(--amber)">Karen Ann Quinlan case (1976)</div><div class="vs-body">New Jersey Supreme Court permitted removal of ventilator from a PVS patient at family's request; established right to refuse life-sustaining treatment; launched the advance directive movement</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Uniform Rights of the Terminally Ill Act</div><div class="vs-body">Provides guidelines for state legislatures to construct laws addressing advance directives; model legislation for uniform approaches across states</div></div>
+            <div class="vs-item"><div class="vs-head" style="color:var(--green)">Death with Dignity laws</div><div class="vs-body">Currently enacted in 8 states + Washington D.C.; allow terminally ill patients to self-administer lethal medication prescribed by a physician; strict eligibility criteria required</div></div>
+          </div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:6px">States with Death with Dignity laws:</div>
+          <div style="display:flex;flex-wrap:wrap;gap:5px">
+            <span class="badge badge-green" style="font-size:12px;padding:3px 10px">Oregon (first, 1997)</span>
+            <span class="badge badge-teal" style="font-size:12px;padding:3px 10px">Washington</span>
+            <span class="badge badge-blue" style="font-size:12px;padding:3px 10px">Montana (court ruling)</span>
+            <span class="badge badge-indigo" style="font-size:12px;padding:3px 10px">Vermont</span>
+            <span class="badge badge-violet" style="font-size:12px;padding:3px 10px">California</span>
+            <span class="badge badge-amber" style="font-size:12px;padding:3px 10px">Colorado</span>
+            <span class="badge badge-coral" style="font-size:12px;padding:3px 10px">New Jersey</span>
+            <span class="badge badge-rose" style="font-size:12px;padding:3px 10px">Hawaii</span>
+            <span class="badge badge-slate" style="font-size:12px;padding:3px 10px">Washington D.C.</span>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Euthanasia — Types and Definitions:</div>
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div class="eu-card" style="background:var(--red-lt);color:var(--red-dk)">
+              <div class="eu-title">Active euthanasia</div>
+              <div class="eu-body">A deliberate action taken to end a patient's life — for example, administering a lethal injection. The healthcare provider directly causes death. <strong>Illegal in the United States</strong> and most countries. Distinct from physician-assisted suicide where the patient self-administers.</div>
+            </div>
+            <div class="eu-card" style="background:var(--amber-lt);color:var(--amber-dk)">
+              <div class="eu-title">Passive euthanasia</div>
+              <div class="eu-body">Withholding or withdrawing life-sustaining treatment, allowing the patient to die from their underlying condition. Widely accepted as <strong>legally and ethically permissible</strong> when the patient (or their surrogate) makes an informed decision to forgo treatment. Examples: removing ventilator, stopping tube feeding, withdrawing CPR.</div>
+            </div>
+            <div class="eu-card" style="background:var(--teal-lt);color:var(--teal-dk)">
+              <div class="eu-title">Voluntary euthanasia</div>
+              <div class="eu-body">Euthanasia carried out at the explicit, informed, and competent <strong>request of the patient</strong>. The patient consents to having their life ended. Physician-assisted suicide is a form of voluntary euthanasia where the patient self-administers the means.</div>
+            </div>
+            <div class="eu-card" style="background:var(--violet-lt);color:var(--violet-dk)">
+              <div class="eu-title">Involuntary euthanasia</div>
+              <div class="eu-body">Ending a patient's life <strong>without their consent</strong> — either against their wishes or without asking. Universally condemned ethically; considered murder in all jurisdictions. Distinct from decisions made by a legally authorized surrogate when the patient is incapacitated.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tip rose"><strong>Physician-assisted suicide (PAS) vs. active euthanasia:</strong> In PAS, the physician provides the means (e.g., a prescription for a lethal dose) but the <em>patient</em> self-administers and causes their own death. In active euthanasia, the <em>physician</em> administers the lethal agent. Death with Dignity laws permit PAS — not active euthanasia. This distinction is legally and ethically significant.</div>
+    </div>
+  </div>
+
+  <!-- ════════ ORGAN DONATION ════════ -->
+  <div class="section" id="sec-organs">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-title" style="color:var(--teal)">Key Federal Laws Governing Organ Donation</div>
+        <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px">
+          <div class="vs-item" style="border-color:var(--teal)">
+            <div class="vs-head" style="color:var(--teal)">National Organ Transplant Act (NOTA) — 1984</div>
+            <div class="vs-body">Federal law that: provides grants to qualified organ procurement organizations (OPOs) · established the <strong>Organ Procurement and Transplantation Network (OPTN)</strong> · <strong>prohibits the buying and selling of human organs</strong> for profit · makes trafficking in human organs a federal crime</div>
+          </div>
+          <div class="vs-item" style="border-color:var(--indigo)">
+            <div class="vs-head" style="color:var(--indigo)">Uniform Anatomical Gift Act (UAGA)</div>
+            <div class="vs-body">Recommendation of the National Conference of Commissioners on Uniform State Laws; accepted by all states. Allows individuals to <strong>donate their bodies or body parts, after death</strong>, for use in transplant surgery, tissue banks, or medical research or education. Donation documented on driver's license, donor registry, or advance directive.</div>
+          </div>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">OPTN Goals:</div>
+        <div style="display:flex;flex-direction:column;gap:5px">
+          <div class="vs-item"><div class="vs-head" style="color:var(--green)">Increase the number of transplants</div><div class="vs-body">Expand the donor pool through public education, hospital protocols, and donation after cardiac death</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--blue)">Provide equity in access to transplants</div><div class="vs-body">Fair and consistent allocation policies; minimize disparities based on race, geography, or socioeconomic status</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--teal)">Improve patient and donor outcomes</div><div class="vs-body">Optimize outcomes for wait-listed patients, living donors, and transplant recipients through evidence-based protocols</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--amber)">Promote safety</div><div class="vs-body">Ensure safety of living donors and transplant recipients; screen for transmissible diseases; monitor long-term outcomes</div></div>
+          <div class="vs-item"><div class="vs-head" style="color:var(--violet)">Efficient OPTN management</div><div class="vs-body">Ensure the OPTN operates efficiently, transparently, and in the public interest</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title" style="color:var(--green)">Organs &amp; Tissues Available for Donation</div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Organs (require intact blood supply; time-critical):</div>
+        <div style="margin-bottom:14px">
+          <span class="organ-pill" style="background:var(--red-lt);color:var(--red-dk)">❤️ Heart</span>
+          <span class="organ-pill" style="background:var(--blue-lt);color:var(--blue-dk)">🫁 Lungs</span>
+          <span class="organ-pill" style="background:var(--teal-lt);color:var(--teal-dk)">🫘 Kidneys (×2)</span>
+          <span class="organ-pill" style="background:var(--amber-lt);color:var(--amber-dk)">🍃 Liver</span>
+          <span class="organ-pill" style="background:var(--violet-lt);color:var(--violet-dk)">Pancreas</span>
+          <span class="organ-pill" style="background:var(--green-lt);color:var(--green-dk)">Stomach</span>
+          <span class="organ-pill" style="background:var(--slate-lt);color:var(--slate-dk)">Small intestine</span>
+          <span class="organ-pill" style="background:var(--coral-lt);color:var(--coral-dk)">Large intestine</span>
+        </div>
+        <div style="font-size:13px;font-weight:600;color:var(--gray-700);margin-bottom:8px">Tissues (can be recovered hours after death; less time-sensitive):</div>
+        <div style="margin-bottom:12px">
+          <span class="organ-pill" style="background:var(--teal-lt);color:var(--teal-dk)">Corneas</span>
+          <span class="organ-pill" style="background:var(--blue-lt);color:var(--blue-dk)">Bone</span>
+          <span class="organ-pill" style="background:var(--green-lt);color:var(--green-dk)">Skin</span>
+          <span class="organ-pill" style="background:var(--red-lt);color:var(--red-dk)">Heart valves</span>
+          <span class="organ-pill" style="background:var(--violet-lt);color:var(--violet-dk)">Veins</span>
+          <span class="organ-pill" style="background:var(--amber-lt);color:var(--amber-dk)">Cartilage</span>
+          <span class="organ-pill" style="background:var(--slate-lt);color:var(--slate-dk)">Other connective tissues</span>
+        </div>
+        <div class="tip green">One organ donor can save up to <strong>8 lives</strong> through organ donation and enhance more than 75 lives through tissue donation. Organ allocation is managed nationally by UNOS (United Network for Organ Sharing) which manages the OPTN. Allocation is based on medical urgency, compatibility, time on waiting list, and geographic proximity.</div>
+        <div class="tip teal" style="margin-top:8px"><strong>Brain death and organ donation:</strong> Most organ donation occurs from brain-dead donors (donation after brain death — DBD). Organs can also be recovered from donation after cardiac death (DCD) donors — those who die from withdrawal of life support. Brain death must be legally declared before procurement begins for DBD donors.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ════════ GRIEF STAGES ════════ -->
+  <div class="section" id="sec-grief">
+    <div class="card">
+      <div class="card-title" style="color:var(--violet)">Kübler-Ross — Five Stages of Grief</div>
+      <div class="tip violet" style="margin-bottom:14px">Proposed by psychiatrist <strong>Elisabeth Kübler-Ross</strong> in her 1969 book <em>On Death and Dying</em>. These stages describe the emotional journey of dying patients — and have since been applied broadly to any significant loss. <strong>Stages are not sequential and not everyone experiences all five.</strong> Healthcare providers must recognize these stages to offer appropriate support.</div>
+      <div style="display:flex;flex-direction:column;gap:6px">
+        <div class="grief-card" style="background:var(--blue-lt);color:var(--blue-dk)">
+          <div class="grief-num">Stage 1</div>
+          <div class="grief-name">Denial</div>
+          <div class="grief-body">The individual refuses to accept the reality of the situation — the diagnosis, prognosis, or impending death. <em>"This can't be happening to me."</em> Denial acts as a psychological buffer, allowing the person to gradually absorb overwhelming news. Do not argue with or aggressively confront denial; allow the person to set the pace. Provide accurate information gently and repeatedly as readiness develops.</div>
+        </div>
+        <div class="grief-card" style="background:var(--coral-lt);color:var(--coral-dk)">
+          <div class="grief-num">Stage 2</div>
+          <div class="grief-name">Anger</div>
+          <div class="grief-body">As denial subsides, the person confronts the reality of loss and may direct anger outward — at healthcare providers, family members, God, or the situation itself. <em>"Why me? It's not fair!"</em> Maintain a calm, compassionate demeanor; avoid becoming defensive. Recognize that anger directed at you is rarely about you personally — it is an expression of pain, fear, and loss of control.</div>
+        </div>
+        <div class="grief-card" style="background:var(--violet-lt);color:var(--violet-dk)">
+          <div class="grief-num">Stage 3</div>
+          <div class="grief-name">Bargaining</div>
+          <div class="grief-body">The person attempts to negotiate for more time, often with God, fate, or healthcare providers. <em>"If I can just live to see my grandson's graduation..."</em> May involve promises of changed behavior or a pact with a higher power. Provide compassionate listening; do not make promises on behalf of the treatment team. This stage represents hope — a powerful coping mechanism.</div>
+        </div>
+        <div class="grief-card" style="background:var(--slate-lt);color:var(--slate-dk)">
+          <div class="grief-num">Stage 4</div>
+          <div class="grief-name">Depression</div>
+          <div class="grief-body">A profound sadness and withdrawal as the reality of the loss or impending death fully registers. The person may become quiet, tearful, and disengaged. <em>"What's the point of anything?"</em> Do not try to minimize or "fix" the sadness — it is a natural and necessary part of grieving. Provide quiet, compassionate presence; ensure comfort needs are met; involve social work and chaplaincy as appropriate.</div>
+        </div>
+        <div class="grief-card" style="background:var(--green-lt);color:var(--green-dk)">
+          <div class="grief-num">Stage 5</div>
+          <div class="grief-name">Acceptance</div>
+          <div class="grief-body">The person reaches a state of peace and acceptance of their mortality or loss. Not necessarily happiness — but a calm readiness. <em>"I've had a good life. I'm ready."</em> May focus on completing unfinished business, saying goodbyes, and leaving a legacy. Support this process with dignity and respect; allow the person and family to lead; ensure comfort and presence of loved ones.</div>
+        </div>
+      </div>
+      <div class="tip indigo"><strong>Application in healthcare:</strong> These stages apply not only to dying patients but also to family members, and to healthcare workers who experience patient losses. Bereavement support, chaplaincy, and counseling services are important resources. The stages are a framework — not a rigid sequence — and individuals may move back and forth between stages.</div>
+    </div>
+  </div>
+
+  <!-- ════════ FLASHCARDS ════════ -->
+  <div class="section" id="sec-flashcards">
+    <button class="fc-shuffle" onclick="shuffleCards()">⇄ Shuffle cards</button>
+    <div class="fc-nav">
+      <button class="fc-btn" onclick="prevCard()">&#8592;</button>
+      <div class="fc-counter" id="fc-counter">1 / 20</div>
+      <button class="fc-btn" onclick="nextCard()">&#8594;</button>
+    </div>
+    <div class="flip-wrap" onclick="flipCard()">
+      <div class="flip-inner" id="fc-inner">
+        <div class="flip-front"><div class="flip-term" id="fc-term">Kübler-Ross stages of grief — in order</div><div class="flip-hint">click to reveal</div></div>
+        <div class="flip-back"><div class="flip-def" id="fc-def">Denial → Anger → Bargaining → Depression → Acceptance</div><div class="flip-ex" id="fc-ex">Not sequential; not everyone experiences all five; first described in On Death and Dying (1969)</div></div>
+      </div>
+    </div>
+    <div style="font-size:12px;color:var(--gray-400);text-align:center;margin-top:10px">Click to flip · Arrows to navigate</div>
+  </div>
+
+  <!-- ════════ QUIZ ════════ -->
+  <div class="section" id="sec-quiz">
+    <div class="card" id="quiz-card">
+      <div class="quiz-progress" id="quiz-dots"></div>
+      <div class="quiz-q-text" id="quiz-q"></div>
+      <div class="quiz-opts" id="quiz-opts"></div>
+      <div id="quiz-fb" style="display:none"></div>
+      <button class="quiz-next" id="quiz-next" onclick="nextQ()" style="display:none">Next question →</button>
+    </div>
+  </div>
+
+</div>
+<script>
+const SECS=['overview','death','directives','endoflife','rightodie','organs','grief','flashcards','quiz'];
+const visited=new Set(['overview']);
+function showSec(id,btn){
+  SECS.forEach(s=>document.getElementById('sec-'+s).classList.remove('active'));
+  document.querySelectorAll('.nav-row .tab').forEach(b=>b.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active'); btn.classList.add('active');
+  visited.add(id);
+  const pct=Math.round((visited.size/SECS.length)*100);
+  document.getElementById('prog-fill').style.width=pct+'%';
+  document.getElementById('prog-label').textContent=pct+'%';
+  if(id==='flashcards') renderCard();
+  if(id==='quiz'&&!quizStarted) startQuiz();
+}
+
+let allCards=[
+  {term:'Kübler-Ross stages of grief — in order',def:'Denial → Anger → Bargaining → Depression → Acceptance',ex:'Not sequential; not every person experiences all five; apply with compassion in clinical settings; first described 1969'},
+  {term:'Brain death (UDDA definition)',def:'The entire brain, including the brainstem, has irreversibly ceased to function — legally dead under the Uniform Determination of Death Act',ex:'Two brain death criteria: (1) irreversible cessation of circulatory/respiratory functions OR (2) whole brain death including brainstem'},
+  {term:'Persistent vegetative state (PVS)',def:'Severe mental impairment with irreversible cessation of higher brain functions (cerebral cortex); brainstem remains intact; legally alive',ex:'Patient has sleep-wake cycles and spontaneous movement but no awareness or purposeful response; Karen Ann Quinlan was in PVS'},
+  {term:'Patient Self-Determination Act (PSDA) — 1990',def:'Requires healthcare providers to ask patients about advance directives, document their status in the chart, and not discriminate based on directive status',ex:'Providers must also have policies educating staff and community about advance directives; complying with state law required'},
+  {term:'Living will',def:'An advance directive that specifies an individual\'s end-of-life wishes regarding medical treatment if they become unable to communicate',ex:'May address CPR, ventilation, tube feeding, dialysis; becomes effective when patient loses capacity AND meets state-defined criteria'},
+  {term:'Durable power of attorney (DPOA)',def:'An advance directive conferring authority on a designee to make legal and healthcare decisions on behalf of the grantor; remains valid during incapacity',ex:'"Durable" = remains valid even when grantor is incapacitated; contrast with regular POA which becomes void upon incapacitation'},
+  {term:'Health care power of attorney / health care proxy',def:'A legal document specifically identifying a person to make healthcare decisions when the patient cannot; limited to healthcare decisions only',ex:'Different from a general DPOA; the named person (agent/proxy) makes decisions consistent with the patient\'s known wishes'},
+  {term:'Do-Not-Resuscitate (DNR) order',def:'A physician\'s written order, at patient/surrogate request, that CPR not be used to sustain life in a medical crisis',ex:'NOT an advance directive — it is a physician order; must be in chart before it applies; OR teams often address DNR status pre-operatively'},
+  {term:'Palliative care',def:'Treatment of a patient\'s symptoms to make dying more comfortable (comfort care); does NOT seek to cure the underlying disease',ex:'Can be provided alongside curative care or as primary approach; addresses physical, emotional, spiritual, and social needs'},
+  {term:'Hospice care',def:'Specialized services for terminally ill patients and families focusing on comfort and quality of life; typically for patients with ≤6 months prognosis',ex:'Multidisciplinary team: physicians, nurses, home health aides, social workers, physical therapists, chaplains, volunteers'},
+  {term:'National Organ Transplant Act (NOTA) — 1984',def:'Federal law establishing the OPTN; provides grants to OPOs; prohibits buying and selling of human organs',ex:'Organ trafficking is a federal crime under NOTA; UNOS manages OPTN; coordinates national organ allocation'},
+  {term:'Uniform Anatomical Gift Act (UAGA)',def:'Model law allowing individuals to donate bodies or body parts after death for transplant, tissue banking, or research and education',ex:'Accepted by all states; donation documented on driver\'s license, donor registry, or advance directive'},
+  {term:'Active euthanasia',def:'A deliberate action taken to directly end a patient\'s life (e.g., administering a lethal injection); illegal in the United States',ex:'Distinct from physician-assisted suicide where the patient self-administers; illegal in all U.S. states'},
+  {term:'Passive euthanasia',def:'Withholding or withdrawing life-sustaining treatment, allowing the patient to die from their underlying condition',ex:'Widely accepted as legally and ethically permissible when patient or surrogate makes an informed decision to forgo treatment'},
+  {term:'Voluntary euthanasia',def:'Euthanasia carried out at the explicit, informed, competent request of the patient who consents to having their life ended',ex:'Physician-assisted suicide (Death with Dignity) is a form of voluntary euthanasia; patient self-administers the means'},
+  {term:'Involuntary euthanasia',def:'Ending a patient\'s life without their consent — either against their expressed wishes or without asking; universally condemned',ex:'Considered murder in all jurisdictions; distinct from legally authorized surrogate decisions for incapacitated patients'},
+  {term:'Karen Ann Quinlan case (1976)',def:'First landmark right-to-die case; NJ Supreme Court permitted family to remove ventilator from PVS patient; launched the advance directive movement',ex:'Established right to refuse life-sustaining treatment; led to the Uniform Rights of the Terminally Ill Act and development of advance directives'},
+  {term:'Death with Dignity laws',def:'State laws permitting terminally ill patients to obtain and self-administer lethal medication prescribed by a physician',ex:'Currently in 8 states + D.C.: Oregon (first, 1997), Washington, Montana (court ruling), Vermont, California, Colorado, New Jersey, Hawaii'},
+  {term:'Coma vs. PVS vs. brain death',def:'Coma = alive, reversible, no response to stimuli. PVS = alive, irreversible higher brain loss, brainstem intact. Brain death = legally dead, whole brain ceased',ex:'Coma can recover. PVS is permanent but patient is legally alive. Brain death = legal death regardless of heartbeat on ventilator'},
+  {term:'OPTN — Organ Procurement and Transplantation Network',def:'National network established by NOTA (1984) managing organ allocation; goals include increasing transplants, equity in access, improving outcomes, and safety',ex:'Managed by UNOS (United Network for Organ Sharing); allocates organs based on urgency, compatibility, wait time, and geography'},
+];
+let fcIdx=0,fcFlipped=false;
+function renderCard(){
+  const c=allCards[fcIdx];
+  document.getElementById('fc-term').textContent=c.term;
+  document.getElementById('fc-def').textContent=c.def;
+  document.getElementById('fc-ex').textContent=c.ex;
+  document.getElementById('fc-counter').textContent=(fcIdx+1)+' / '+allCards.length;
+  document.getElementById('fc-inner').classList.remove('flipped'); fcFlipped=false;
+}
+function flipCard(){ fcFlipped=!fcFlipped; document.getElementById('fc-inner').classList.toggle('flipped',fcFlipped); }
+function nextCard(){ fcIdx=(fcIdx+1)%allCards.length; renderCard(); }
+function prevCard(){ fcIdx=(fcIdx-1+allCards.length)%allCards.length; renderCard(); }
+function shuffleCards(){
+  for(let i=allCards.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [allCards[i],allCards[j]]=[allCards[j],allCards[i]]; }
+  fcIdx=0; renderCard();
+}
+
+const QUIZ=[
+  {q:'The Kübler-Ross stages of grief in order are:',ans:'Denial → Anger → Bargaining → Depression → Acceptance',opts:['Anger → Denial → Depression → Bargaining → Acceptance','Denial → Anger → Bargaining → Depression → Acceptance','Depression → Denial → Anger → Bargaining → Acceptance','Denial → Bargaining → Anger → Depression → Acceptance']},
+  {q:'Brain death is legally defined under the UDDA as:',ans:'The entire brain, including the brainstem, has irreversibly ceased to function',opts:['The absence of a detectable heartbeat for more than two minutes','The entire brain, including the brainstem, has irreversibly ceased to function','Cessation of higher brain functions while the brainstem continues to operate','Irreversible unconsciousness with no response to external stimuli']},
+  {q:'What distinguishes a persistent vegetative state (PVS) from brain death?',ans:'In PVS the brainstem functions are preserved (patient is legally alive); in brain death ALL brain functions including brainstem have irreversibly ceased (legally dead)',opts:['In PVS the patient can be aroused by external stimuli; in brain death the patient cannot','PVS and brain death are legally equivalent — both result in a declaration of legal death','In PVS the brainstem functions are preserved (patient is legally alive); in brain death ALL brain functions including brainstem have irreversibly ceased (legally dead)','PVS only occurs in pediatric patients; brain death occurs at any age']},
+  {q:'The Patient Self-Determination Act (PSDA) of 1990 requires healthcare providers to:',ans:'Ask patients if they have advance directives, document the answer in the medical record, and not discriminate based on directive status',opts:['Create advance directives for all patients admitted to the hospital or nursing facility','Require patients to execute an advance directive before receiving elective surgery','Ask patients if they have advance directives, document the answer in the medical record, and not discriminate based on directive status','Provide legal counsel to patients who wish to create a living will or durable power of attorney']},
+  {q:'A durable power of attorney differs from a regular power of attorney in that a DPOA:',ans:'Remains valid even when the grantor becomes incapacitated; a regular POA becomes void upon incapacitation',opts:['Grants authority over financial decisions only, not healthcare decisions','Must be renewed annually to remain legally valid','Remains valid even when the grantor becomes incapacitated; a regular POA becomes void upon incapacitation','Requires notarization in every state while a regular POA only requires a signature']},
+  {q:'Passive euthanasia is:',ans:'Withholding or withdrawing life-sustaining treatment, allowing the patient to die from their underlying condition — widely accepted as legally and ethically permissible',opts:['Administering a lethal dose of medication to directly end a patient\'s life with their consent','Providing large doses of pain medication that may hasten death as a side effect of symptom management','Withholding or withdrawing life-sustaining treatment, allowing the patient to die from their underlying condition — widely accepted as legally and ethically permissible','Removing a brain-dead patient from mechanical ventilation to allow organ procurement to begin']},
+  {q:'The National Organ Transplant Act (NOTA) of 1984 established the OPTN and also:',ans:'Prohibited the buying and selling of human organs, making organ trafficking a federal crime',opts:['Required all healthcare facilities to ask about organ donation preference on admission','Established uniform brain death criteria to be used by all states','Prohibited the buying and selling of human organs, making organ trafficking a federal crime','Required insurers to cover the cost of organ transplantation for all insured individuals']},
+  {q:'The Karen Ann Quinlan case of 1976 was significant because it:',ans:'Established the right to refuse life-sustaining treatment and launched the modern right-to-die and advance directive movement',opts:['Was the first court case to define legal criteria for brain death in the United States','Established the legal framework for physician-assisted suicide in terminal cases','Established the right to refuse life-sustaining treatment and launched the modern right-to-die and advance directive movement','Led directly to the passage of the Patient Self-Determination Act of 1990']},
+  {q:'Physician-assisted suicide (Death with Dignity) differs from active euthanasia because in PAS:',ans:'The patient self-administers the lethal means; in active euthanasia the physician administers it directly',opts:['The physician makes the decision about timing and method without patient input','PAS requires court approval; active euthanasia only requires physician judgment','The patient self-administers the lethal means; in active euthanasia the physician administers it directly','PAS is legal in all 50 states; active euthanasia is legal in only 8 states and D.C.']},
+  {q:'Which of the following is a tissue (not an organ) that can be donated?',ans:'Corneas — a tissue that can be recovered hours after death; does not require ongoing blood supply',opts:['Kidney — a solid organ that requires blood supply and is transplanted between living donors and recipients','Heart — a solid organ with very short cold ischemia time requiring rapid transplantation','Corneas — a tissue that can be recovered hours after death; does not require ongoing blood supply','Liver — a solid organ that can be transplanted whole or in segments from deceased donors']},
+];
+let qIdx=0,score=0,results=[],quizStarted=false;
+function startQuiz(){ quizStarted=true; qIdx=0; score=0; results=[]; renderQ(); }
+function renderQ(){
+  const q=QUIZ[qIdx];
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  document.getElementById('quiz-q').textContent=(qIdx+1)+'. '+q.q;
+  document.getElementById('quiz-opts').innerHTML=q.opts.map(o=>`<button class="q-opt" onclick="checkAns(this,'${o.replace(/'/g,"\\'")}','${q.ans.replace(/'/g,"\\'")}')">${o}</button>`).join('');
+  const fb=document.getElementById('quiz-fb'); fb.style.display='none'; fb.className='q-fb';
+  document.getElementById('quiz-next').style.display='none';
+}
+function checkAns(btn,chosen,correct){
+  document.querySelectorAll('.q-opt').forEach(b=>{ b.disabled=true; if(b.textContent===correct) b.classList.add('correct'); });
+  const ok=chosen===correct;
+  if(ok){ score++; btn.classList.add('correct'); } else btn.classList.add('wrong');
+  results.push(ok);
+  document.getElementById('quiz-dots').innerHTML=QUIZ.map((_,i)=>`<div class="q-dot ${i<results.length?(results[i]?'pass':'fail'):''}" title="Q${i+1}"></div>`).join('');
+  const fb=document.getElementById('quiz-fb');
+  fb.style.display='block'; fb.className='q-fb '+(ok?'correct':'wrong');
+  fb.textContent=ok?'✓ Correct!':`✗ Correct answer: ${correct}`;
+  const nxt=document.getElementById('quiz-next');
+  nxt.style.display='inline-block';
+  nxt.textContent=qIdx===QUIZ.length-1?'See results':'Next question →';
+}
+function nextQ(){ qIdx++; if(qIdx>=QUIZ.length){ showScore(); return; } renderQ(); }
+function showScore(){
+  const pct=Math.round((score/QUIZ.length)*100);
+  const cls=pct>=80?'great':pct>=60?'ok':'retry';
+  const msg=pct>=90?'Excellent! Chapter 12 mastered.':pct>=70?'Good work! Review euthanasia types and advance directives.':'Keep studying — revisit Determining Death, Advance Directives, and the Right-to-Die sections.';
+  document.getElementById('quiz-card').innerHTML=`<div class="score-wrap"><div class="score-big ${cls}">${score}/${QUIZ.length}</div><div style="font-size:13px;color:var(--gray-400);margin-top:4px">${pct}%</div><div class="score-msg">${msg}</div><button class="retry-btn" onclick="retakeQuiz()">Retake quiz</button></div>`;
+}
+function retakeQuiz(){
+  document.getElementById('quiz-card').innerHTML=`<div class="quiz-progress" id="quiz-dots"></div><div class="quiz-q-text" id="quiz-q"></div><div class="quiz-opts" id="quiz-opts"></div><div id="quiz-fb" style="display:none"></div><button class="quiz-next" id="quiz-next" onclick="nextQ()" style="display:none">Next question →</button>`;
+  qIdx=0; score=0; results=[]; renderQ();
+}
+</script>
+</body>
+</html>
